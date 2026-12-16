@@ -1,0 +1,33 @@
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      
+name: Download repository
+      uses: actions/checkout@v4
+
+      
+name: Setup environment
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y git python3
+
+      
+name: Check files
+      run: |
+        ls -la
+        echo "Environment ready"
+
+      
+name: Run script
+      run: |
+        if [ -f start.sh ]; then
+          chmod +x start.sh./start.sh
+        else
+          echo "start.sh not found"
+          exit 1
+        fi
